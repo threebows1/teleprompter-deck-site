@@ -88,7 +88,7 @@ function showHome() {
     h('a', { class: 'sister card-lg', href: '/image-editor/' },
       h('img', { src: '/image-editor/icon.svg', alt: '', width: 48, height: 48 }),
       h('span', { class: 'sister__text' }, h('strong', {}, 'Working with pictures?'),
-        h('span', {}, 'Image Tools compresses, resizes, crops, converts and edits pictures. Free, and also on your device.')),
+        h('span', {}, 'Image Tools compresses, resizes, crops and converts images, and removes backgrounds. Free, and also on your device.')),
       h('span', { class: 'sister__go' }, 'Open Image Tools', icon('arrow'))));
 }
 
