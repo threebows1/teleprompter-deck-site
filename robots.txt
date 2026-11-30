@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://apps.mysecondwish.com/pdf-editor/sitemap.xml
+Sitemap: https://apps.mysecondwish.com/image-editor/sitemap.xml
