@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-tool="rotate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/image-editor/">
+<title>Rotate or flip images online, free, in batches · Image Tools</title>
+<meta name="description" content="Turn one picture or a whole batch left or right, upside down, or flip it like a mirror.">
+<link rel="canonical" href="https://apps.mysecondwish.com/image-editor/rotate/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rotate or flip images online, free, in batches · Image Tools">
+<meta property="og:description" content="Turn pictures a quarter turn, flip them or mirror them.">
+<meta property="og:url" content="https://apps.mysecondwish.com/image-editor/rotate/">
+<meta property="og:image" content="https://apps.mysecondwish.com/image-editor/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/image-editor/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/image-editor/icon-512.png">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="css/tools.css">
+<link rel="stylesheet" href="css/ai.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Image Tools","url":"https://apps.mysecondwish.com/image-editor/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"My Second Wish","url":"https://apps.mysecondwish.com/"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="top__in">
+    <a class="brand" href="./" data-home><img src="icon.svg" alt="" width="34" height="34">Image Tools</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#tools" data-nav="tools">Tools</a>
+      <a href="#workspace" data-nav="workspace">Workspace</a>
+      <a href="/pdf-editor/" class="nav__extra">PDF Tools</a>
+      <a href="privacy/" class="nav__extra">Privacy</a>
+      <a class="nav__apps" href="/"><span class="long">More apps</span><span class="short">Apps</span> ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app">
+  <!-- Filled by js/app.js. What is here is for readers without JavaScript and for search engines. -->
+  <section class="seo">
+    <h1>Rotate image</h1>
+    <p>Turn one picture or a whole batch left or right, upside down, or flip it like a mirror. Free, and your pictures never leave your device.</p>
+    <p><a href="./">All image tools</a></p>
+  </section>
+  <noscript><p class="note">Image Tools needs JavaScript turned on.</p></noscript>
+</main>
+
+<footer class="bottom">
+  <span>Your pictures are processed on this device and never uploaded.</span>
+  <span>© <span id="y">2026</span> <a href="/">My Second Wish</a> · <a href="/pdf-editor/">PDF Tools</a> · <a href="privacy/">Privacy</a></span>
+</footer>
+
+<div id="busy" class="busy" hidden>
+  <div class="busy__box"><span class="spinner"></span><p id="busy-text">Working…</p></div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="vendor/jszip.min.js"></script>
+<script type="module" src="js/app.js"></script>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

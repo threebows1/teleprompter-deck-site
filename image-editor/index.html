@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/image-editor/">
+<title>Image Tools · Free online image editor · My Second Wish</title>
+<meta name="description" content="Free image tools in your browser: compress, resize, crop, rotate, convert to and from JPG, edit photos, add a watermark and make memes. Your pictures never leave your device.">
+<link rel="canonical" href="https://apps.mysecondwish.com/image-editor/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Image Tools · Free online image editor">
+<meta property="og:description" content="Compress, resize, crop, convert and edit pictures right in your browser. Nothing is uploaded.">
+<meta property="og:url" content="https://apps.mysecondwish.com/image-editor/">
+<meta property="og:image" content="https://apps.mysecondwish.com/image-editor/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/image-editor/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/image-editor/icon-512.png">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="css/tools.css">
+<link rel="stylesheet" href="css/ai.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Image Tools","url":"https://apps.mysecondwish.com/image-editor/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"My Second Wish","url":"https://apps.mysecondwish.com/"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="top__in">
+    <a class="brand" href="./" data-home><img src="icon.svg" alt="" width="34" height="34">Image Tools</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#tools" data-nav="tools">Tools</a>
+      <a href="#workspace" data-nav="workspace">Workspace</a>
+      <a href="/pdf-editor/" class="nav__extra">PDF Tools</a>
+      <a href="privacy/" class="nav__extra">Privacy</a>
+      <a class="nav__apps" href="/"><span class="long">More apps</span><span class="short">Apps</span> ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app">
+  <!-- Filled by js/app.js. What is here is for readers without JavaScript and for search engines. -->
+  <section class="seo">
+    <h1>Image Tools</h1>
+    <p>Free image tools that run in your browser. Your pictures never leave your device.</p>
+    <ul>
+      <li><a href="compress/">Compress image</a>: Make JPG, PNG and WebP files smaller and keep them looking good.</li>
+      <li><a href="resize/">Resize image</a>: Change the width and height in pixels or by percent.</li>
+      <li><a href="crop/">Crop image</a>: Cut away the edges, freely or to a set shape like square or 16:9.</li>
+      <li><a href="rotate/">Rotate image</a>: Turn pictures a quarter turn, flip them or mirror them.</li>
+      <li><a href="to-jpg/">Convert to JPG</a>: Turn PNG, WebP, HEIC (iPhone), GIF, SVG and more into JPG.</li>
+      <li><a href="from-jpg/">Convert from JPG</a>: Turn JPG pictures into PNG, WebP or a GIF.</li>
+      <li><a href="photo-editor/">Photo editor</a>: Adjust light and colour, add filters, text and drawings.</li>
+      <li><a href="watermark/">Watermark image</a>: Stamp text or your logo on many pictures at once.</li>
+      <li><a href="meme/">Meme maker</a>: Put bold top and bottom captions on your own picture.</li>
+      <li><a href="html-to-image/">HTML to image</a>: Turn HTML code or a saved web page into a PNG or JPG.</li>
+    </ul>
+  </section>
+  <noscript><p class="note">Image Tools needs JavaScript turned on.</p></noscript>
+</main>
+
+<footer class="bottom">
+  <span>Your pictures are processed on this device and never uploaded.</span>
+  <span>© <span id="y">2026</span> <a href="/">My Second Wish</a> · <a href="/pdf-editor/">PDF Tools</a> · <a href="privacy/">Privacy</a></span>
+</footer>
+
+<div id="busy" class="busy" hidden>
+  <div class="busy__box"><span class="spinner"></span><p id="busy-text">Working…</p></div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="vendor/jszip.min.js"></script>
+<script type="module" src="js/app.js"></script>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
