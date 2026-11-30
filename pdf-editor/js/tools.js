@@ -1032,7 +1032,7 @@ const unlock = {
   },
 };
 
-// Same order as iLovePDF's menu. Ids not listed go at the end.
+// The order tools are listed in. Ids not listed go at the end.
 const ORDER = [
   'merge', 'split', 'remove-pages', 'extract-pages', 'organize', 'scan',
   'compress', 'compress-video', 'repair', 'ocr', 'image-to-text',

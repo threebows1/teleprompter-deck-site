@@ -84,7 +84,12 @@ function showHome() {
       h('div', { class: 'section-head' }, h('h2', {}, 'Everything your PDF needs'), h('p', {}, `${TOOLS.length} tools, all free, all on your device.`)),
       h('form', { class: 'search', role: 'search', onsubmit: (e) => { e.preventDefault(); const first = grid.querySelector('.tile'); if (first) location.hash = first.getAttribute('href'); } },
         icon('search'), search, h('button', { class: 'btn btn--solid', type: 'submit' }, 'Search')),
-      chips, grid, empty));
+      chips, grid, empty),
+    h('a', { class: 'sister card-lg', href: '/image-editor/' },
+      h('img', { src: '/image-editor/icon.svg', alt: '', width: 48, height: 48 }),
+      h('span', { class: 'sister__text' }, h('strong', {}, 'Working with pictures?'),
+        h('span', {}, 'Image Tools compresses, resizes, crops, converts and edits pictures. Free, and also on your device.')),
+      h('span', { class: 'sister__go' }, 'Open Image Tools', icon('arrow'))));
 }
 
 function tile(t) {
@@ -367,7 +372,7 @@ function startWork(tool, body, items) {
   tool.setup(ctx);
 }
 
-// What people usually do next, iLovePDF-style.
+// What people usually do next.
 const NEXT = {
   merge: ['compress', 'organize', 'page-numbers', 'protect'],
   split: ['merge', 'compress', 'organize', 'pdf-to-jpg'],
