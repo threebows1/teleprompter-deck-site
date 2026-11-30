@@ -75,7 +75,7 @@ const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catc
 
 export const keepCopies = () => get('imagetools.keep', true);
 export const setKeepCopies = (v) => set('imagetools.keep', !!v);
-export const favorites = () => get('imagetools.favs', ['compress', 'resize', 'crop', 'photo-editor']);
+export const favorites = () => get('imagetools.favs', ['compress', 'resize', 'remove-bg', 'photo-editor']);
 export function toggleFavorite(id) {
   const f = favorites();
   const next = f.includes(id) ? f.filter((x) => x !== id) : [...f, id];

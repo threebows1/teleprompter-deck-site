@@ -2,7 +2,7 @@
 // tool's page, and in the page's title and description for search engines
 // (tool/pages.cjs reads this file too, so keep it plain data).
 
-export const CATEGORIES = [['optimize', 'Optimize'], ['edit', 'Edit'], ['convert', 'Convert']];
+export const CATEGORIES = [['optimize', 'Optimize'], ['edit', 'Edit'], ['convert', 'Convert'], ['ai', 'AI']];
 
 export const META = [
   {
@@ -74,6 +74,27 @@ export const META = [
     desc: 'Turn HTML code or a saved web page into a PNG or JPG.',
     long: 'Paste HTML, or choose a saved .html page, and save it as a picture. Scripts on the page don’t run.',
     seo: 'Convert HTML to PNG or JPG image online, free',
+  },
+  {
+    id: 'remove-bg', cat: 'ai', icon: 'removeBg', color: '#2b8a3e', title: 'Remove background',
+    keywords: 'background remover transparent cut out subject png ai erase',
+    desc: 'Lift the person or object off the background, leaving it see-through.',
+    long: 'AI finds the person or object and removes everything behind it. Keep it see-through, or put a plain colour behind it.',
+    seo: 'Remove image background online, free and private',
+  },
+  {
+    id: 'upscale', cat: 'ai', icon: 'upscale', color: '#1971c2', title: 'Upscale image',
+    keywords: 'enlarge enhance super resolution bigger sharper ai 2x 4x',
+    desc: 'Make small pictures 2× or 4× bigger, sharper than plain stretching.',
+    long: 'AI makes a small picture 2× or 4× bigger and fills in detail, so it stays sharp instead of blurry.',
+    seo: 'Upscale images 2× or 4× with AI, free and private',
+  },
+  {
+    id: 'blur-face', cat: 'ai', icon: 'blurFace', color: '#495057', title: 'Blur faces',
+    keywords: 'blur face pixelate hide anonymize privacy censor people',
+    desc: 'Find the faces in a photo and blur or pixelate them.',
+    long: 'Faces are found for you; blur or pixelate them, and add or remove areas by hand before saving.',
+    seo: 'Blur or pixelate faces in photos online, free',
   },
 ];
 

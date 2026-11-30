@@ -46,7 +46,7 @@ function showHome() {
     h('div', { class: 'hero__text' },
       h('p', { class: 'pill' }, 'Free · Private · In your browser'),
       h('h1', {}, 'Every picture.', h('br'), h('span', { class: 'accent' }, 'Just right.')),
-      h('p', { class: 'hero__lead' }, 'Shrink, resize, crop, convert and touch up your photos, or add a watermark. It all happens on your device.'),
+      h('p', { class: 'hero__lead' }, 'Shrink, resize, crop, convert and touch up your photos, or lift a subject off its background. It all happens on your device.'),
       h('div', { class: 'hero__cta' },
         h('a', { class: 'btn btn--solid btn--big', href: '#workspace' }, 'Start working', icon('arrow')),
         h('a', { class: 'btn btn--soft btn--big', href: '#tools' }, 'Explore tools'))),
@@ -108,7 +108,7 @@ function tile(t) {
 /* ---------- workspace (concept 02) ---------- */
 
 const NAV = [['overview', 'grid', 'Overview'], ['tools', 'pages', 'All tools'], ['docs', 'file', 'My documents'], ['favs', 'star', 'Favorites']];
-const QUICK = [['photo-editor', 'Touch up a photo'], ['to-jpg', 'Change format'], ['watermark', 'Add your name'], ['compress', 'Save space']];
+const QUICK = [['photo-editor', 'Touch up a photo'], ['to-jpg', 'Change format'], ['remove-bg', 'Cut out a subject'], ['compress', 'Save space']];
 
 async function showWorkspace(view) {
   document.title = 'Workspace · Image Tools';
