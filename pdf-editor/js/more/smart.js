@@ -4,11 +4,11 @@
 import {
   h, icon, busy, toast, tick, PDFDocument, StandardFonts, rgb, degrees, loadLib, renderPage, baseName,
   pageFrame, boxAnchor, fontCanDraw, textAsPng, hexToRgb, registerIcons, download, uid,
-} from '../core.js';
-import { field, segmented, choiceCards, check, slider, fileHero, fileRow, pdfOut } from '../ui.js';
-import { readPage, matchItems, dropOps, plan } from '../content.js';
+} from '../core.js?v=2c58297';
+import { field, segmented, choiceCards, check, slider, fileHero, fileRow, pdfOut } from '../ui.js?v=2c58297';
+import { readPage, matchItems, dropOps, plan } from '../content.js?v=2c58297';
 // tools.js imports this file too, so these are only touched inside functions.
-import { LEVELS, shrinkImages, stampWatermark, stampNumbers } from '../tools.js';
+import { LEVELS, shrinkImages, stampWatermark, stampNumbers } from '../tools.js?v=2c58297';
 
 registerIcons({
   summarize: '<path d="M10 3 8.6 7.6 4 9l4.6 1.4L10 15l1.4-4.6L16 9l-4.6-1.4z"/><path d="M18 14v6"/><path d="M15 17h6"/><path d="M5 18h6"/>',

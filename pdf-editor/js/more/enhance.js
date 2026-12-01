@@ -1,9 +1,9 @@
 // Enhance image: fix a photo of a passport, ID card or paper by hand.
 // Brightness, contrast, shadows, colour, sharpness, turn, straighten and
 // crop, with a live preview; saved as JPG, PNG or a one-page PDF.
-import { h, icon, registerIcons, busy, tick, PDFDocument, baseName } from '../core.js';
-import { field, segmented, check, pdfOut } from '../ui.js';
-import { FULL, isFull, cropper, turnRect, decode, blurred } from './organize.js';
+import { h, icon, registerIcons, busy, tick, PDFDocument, baseName } from '../core.js?v=2c58297';
+import { field, segmented, check, pdfOut } from '../ui.js?v=2c58297';
+import { FULL, isFull, cropper, turnRect, decode, blurred } from './organize.js?v=2c58297';
 
 registerIcons({
   enhance: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',

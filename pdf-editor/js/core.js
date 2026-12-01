@@ -3,7 +3,7 @@
 
 export const { PDFDocument, StandardFonts, rgb, degrees, BlendMode } = window.PDFLib;
 const pdfjsLib = window.pdfjsLib;
-pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('../vendor/pdf.worker.min.js', import.meta.url).href;
+pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('../vendor/pdf.worker.min.js?v=2c58297', import.meta.url).href;
 
 /* ---------- DOM ---------- */
 

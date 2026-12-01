@@ -2,9 +2,9 @@
 // text pdf.js finds: where each piece sits gives lines, paragraphs, headings,
 // lists and tables. PDF to PDF/A makes an archival copy. All of it runs here,
 // in the browser.
-import { h, icon, busy, tick, toast, registerIcons, loadScript, loadLib, renderPage, baseName, degrees } from '../core.js';
-import { field, segmented, choiceCards, check, fileHero, fileRow, pdfOut } from '../ui.js';
-import { readPage, matchItems, dropOps, invisibleShows } from '../content.js';
+import { h, icon, busy, tick, toast, registerIcons, loadScript, loadLib, renderPage, baseName, degrees } from '../core.js?v=2c58297';
+import { field, segmented, choiceCards, check, fileHero, fileRow, pdfOut } from '../ui.js?v=2c58297';
+import { readPage, matchItems, dropOps, invisibleShows } from '../content.js?v=2c58297';
 
 registerIcons({
   toWord: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m8 12 1.5 5 2.5-4 2.5 4 1.5-5"/>',

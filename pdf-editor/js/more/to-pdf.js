@@ -3,8 +3,8 @@
 // between lines of text (never through them), html2canvas draws each page,
 // and the words go on top as invisible text so the PDF can still be searched,
 // selected and copied.
-import { h, icon, registerIcons, busy, toast, loadScript, modal, sortable, uid, fmtSize, baseName, fontCanDraw, PDFDocument, StandardFonts } from '../core.js';
-import { field, segmented, check, pdfOut } from '../ui.js';
+import { h, icon, registerIcons, busy, toast, loadScript, modal, sortable, uid, fmtSize, baseName, fontCanDraw, PDFDocument, StandardFonts } from '../core.js?v=2c58297';
+import { field, segmented, check, pdfOut } from '../ui.js?v=2c58297';
 
 registerIcons({
   tpWord: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m8.5 12 1.5 6 2-4 2 4 1.5-6"/>',

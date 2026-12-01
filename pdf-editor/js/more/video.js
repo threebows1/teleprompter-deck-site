@@ -1,8 +1,8 @@
 // Compress video & images: a smaller MP4 made with the browser's own video
 // encoder (WebCodecs, through mediabunny), or photos re-saved smaller with a
 // canvas. Nothing leaves the device.
-import { h, icon, registerIcons, busy, toast, baseName, fmtSize, isImage, hasAlpha, uid } from '../core.js';
-import { field, segmented, choiceCards, check, debounce } from '../ui.js';
+import { h, icon, registerIcons, busy, toast, baseName, fmtSize, isImage, hasAlpha, uid } from '../core.js?v=2c58297';
+import { field, segmented, choiceCards, check, debounce } from '../ui.js?v=2c58297';
 
 registerIcons({
   video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>',
@@ -10,7 +10,7 @@ registerIcons({
 
 const isVideo = (f) => f.type.startsWith('video/') || /\.(mp4|m4v|mov|webm|mkv|3gp)$/i.test(f.name);
 let mb;
-const lib = () => (mb ||= import('../../vendor/mediabunny/mediabunny.min.js').catch((err) => {
+const lib = () => (mb ||= import('../../vendor/mediabunny/mediabunny.min.js?v=2c58297').catch((err) => {
   mb = null;
   console.error(err);
   throw new Error('Could not load a part of PDF Tools. Check your connection and try again.');

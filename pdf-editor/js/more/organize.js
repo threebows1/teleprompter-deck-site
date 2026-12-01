@@ -3,8 +3,8 @@
 import {
   h, icon, registerIcons, busy, toast, tick, modal, PDFDocument, loadLib, renderPage, baseName, fmtSize,
   parseRanges, pageFrame, isPdf, sortable, uid,
-} from '../core.js';
-import { field, segmented, choiceCards, fileRow, pageGrid, pdfOut } from '../ui.js';
+} from '../core.js?v=2c58297';
+import { field, segmented, choiceCards, fileRow, pageGrid, pdfOut } from '../ui.js?v=2c58297';
 
 registerIcons({
   removePages: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9.5 9.5 5 5M14.5 9.5l-5 5"/>',

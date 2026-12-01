@@ -7,10 +7,10 @@
 import {
   h, icon, busy, tick, StandardFonts, degrees, BlendMode, loadLib, renderPage, baseName, pageSizes,
   pageFrame, boxAnchor, fontCanDraw, textAsPng, hexToRgb, imageForPdf, pickFiles, modal, STAY, uid, toast,
-} from './core.js';
-import { readPage, matchItems, dropOps, plan, invisibleShows } from './content.js';
-import { langPicker, ocrWorker } from './more/security.js';
-import { slider } from './ui.js';
+} from './core.js?v=2c58297';
+import { readPage, matchItems, dropOps, plan, invisibleShows } from './content.js?v=2c58297';
+import { langPicker, ocrWorker } from './more/security.js?v=2c58297';
+import { slider } from './ui.js?v=2c58297';
 
 const FONTS = {
   Helvetica: { label: 'Sans (Helvetica)', css: 'Helvetica, Arial, sans-serif', std: ['Helvetica', 'HelveticaBold'], base: 0.947 },
