@@ -38,7 +38,7 @@
 .ai-faces { position: relative; display: inline-block; max-width: 100%; line-height: 0; }
 .ai-faces__img { display: block; max-width: 100%; max-height: 68vh; height: auto; border-radius: 4px; box-shadow: 0 14px 34px -14px rgba(18, 40, 38, .4); }
 .ai-faces__boxes { position: absolute; inset: 0; cursor: crosshair; touch-action: none; }
-.ai-box { position: absolute; padding: 0; border: 2px solid #fff; border-radius: 10px; background: color-mix(in srgb, var(--c) 18%, transparent); box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); cursor: pointer; }
+.ai-box { position: absolute; padding: 0; border: 2px solid #fff; border-radius: 2px; background: color-mix(in srgb, var(--c) 18%, transparent); box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); cursor: pointer; }
 .ai-box:hover { background: color-mix(in srgb, var(--c) 30%, transparent); }
 .ai-box.off { border-style: dashed; border-color: rgba(255, 255, 255, .8); background: none; }
 .ai-box--new { border-style: dashed; pointer-events: none; }

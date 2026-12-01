@@ -75,7 +75,7 @@ async function findFaces(src) {
 
 const canFilter = (() => { try { return 'filter' in canvas(1, 1).getContext('2d'); } catch { return false; } })();
 
-// Hides each box (an oval inside it) on canvas c, which shows the source at scale k.
+// Hides each box (the whole rectangle) on canvas c, which shows the source at scale k.
 function hide(c, src, boxes, mode, strength, k) {
   const g = c.getContext('2d');
   for (const b of boxes) {
@@ -95,7 +95,7 @@ function hide(c, src, boxes, mode, strength, k) {
     } else {
       const r = size * (0.03 + strength * 0.012);
       if (canFilter) {
-        // Blur a wider piece so the edges of the oval are blurred too.
+        // Blur a wider piece so the edges of the box are blurred too.
         const m = Math.ceil(r * 2);
         const wide = canvas(w + 2 * m, hh + 2 * m);
         wide.getContext('2d').drawImage(src, b.x - m / k, b.y - m / k, b.w + (2 * m) / k, b.h + (2 * m) / k, 0, 0, wide.width, wide.height);
@@ -111,12 +111,7 @@ function hide(c, src, boxes, mode, strength, k) {
         pg.drawImage(mid, 0, 0, w, hh);
       }
     }
-    g.save();
-    g.beginPath();
-    g.ellipse(x + w / 2, y + hh / 2, w / 2, hh / 2, 0, 0, Math.PI * 2);
-    g.clip();
     g.drawImage(piece, x, y);
-    g.restore();
   }
   return c;
 }
