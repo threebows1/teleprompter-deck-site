@@ -1,5 +1,5 @@
 // Form controls and image views shared by every tool module.
-import { h, icon, busy, tick, fmtSize, thumbUrl, readImage, isHeic, uid, toast } from './core.js';
+import { h, icon, busy, tick, fmtSize, thumbUrl, readImage, isHeic, uid, toast } from './core.js?v=e066994';
 
 /* ---------- small form controls ---------- */
 

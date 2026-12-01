@@ -8,9 +8,9 @@
 // sha256 d27e782d3bec1c787c5b6c612a1aae8526373a721540d4046939e8a75d2db949).
 // Chosen over BiRefNet (MIT) because BiRefNet runs out of memory in WebAssembly
 // and fails on common laptop GPUs; ISNet runs on both.
-import { h, toast, busy, readImage, canvas, encode, out, rename } from '../core.js';
-import { group, segmented } from '../ui.js';
-import { loadModel, runModel, toPlanar } from './engine.js';
+import { h, toast, busy, readImage, canvas, encode, out, rename } from '../core.js?v=e066994';
+import { group, segmented } from '../ui.js?v=e066994';
+import { loadModel, runModel, toPlanar } from './engine.js?v=e066994';
 
 const MODEL = 'https://huggingface.co/techycoder/isnet-background-removal/resolve/bc20f5367a527912f5492eefcefbe94b483ac210/model_fp16.onnx';
 const SIZE = 1024; // the model's fixed input size

@@ -5,9 +5,9 @@
 // 1.2 M parameters), github.com/xinntao/Real-ESRGAN, BSD-3-Clause. The official
 // weights as ONNX (4.9 MB), kept in site/vendor/ai with its licence.
 // The picture is done in small tiles: memory stays low, and progress shows.
-import { h, toast, busy, readImage, canvas, encode, out, rename, hasAlpha } from '../core.js';
-import { group, segmented } from '../ui.js';
-import { loadModel, runModel, toPlanar, stopButton } from './engine.js';
+import { h, toast, busy, readImage, canvas, encode, out, rename, hasAlpha } from '../core.js?v=e066994';
+import { group, segmented } from '../ui.js?v=e066994';
+import { loadModel, runModel, toPlanar, stopButton } from './engine.js?v=e066994';
 
 const MODEL = new URL('../../vendor/ai/realesr-general-x4v3.onnx', import.meta.url).href;
 const MAX_OUT = 8000; // longest side of a result

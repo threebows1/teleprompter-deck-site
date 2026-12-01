@@ -1,6 +1,6 @@
 // The main-thread side of the AI tools: talks to worker.js, shows model
 // downloads in the busy overlay, and a Stop button for long jobs.
-import { h, busy, toast } from '../core.js';
+import { h, busy, toast } from '../core.js?v=e066994';
 
 let worker = null;
 let seq = 0;
@@ -8,7 +8,7 @@ const calls = new Map();
 
 function call(msg, transfer = [], onProgress) {
   if (!worker) {
-    worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+    worker = new Worker(new URL('./worker.js?v=e066994', import.meta.url), { type: 'module' });
     worker.onmessage = ({ data }) => {
       const c = calls.get(data.id);
       if (!c) return;

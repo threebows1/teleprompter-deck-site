@@ -1,8 +1,8 @@
 // Photo editor, watermark, meme maker and HTML to image.
-import { h, icon, toast, loadScript, readImage, canvas, encode, out, rename, sameFormat, clamp, FORMATS, pickFiles, isImage, modal, STAY } from '../core.js';
-import { field, group, segmented, check, slider, imageList, eachImage, stage, debounce } from '../ui.js';
-import { meta } from '../meta.js';
-import { scaleTo } from './basic.js';
+import { h, icon, toast, loadScript, readImage, canvas, encode, out, rename, sameFormat, clamp, FORMATS, pickFiles, isImage, modal, STAY } from '../core.js?v=e066994';
+import { field, group, segmented, check, slider, imageList, eachImage, stage, debounce } from '../ui.js?v=e066994';
+import { meta } from '../meta.js?v=e066994';
+import { scaleTo } from './basic.js?v=e066994';
 
 /* ---------- text layers ---------- */
 

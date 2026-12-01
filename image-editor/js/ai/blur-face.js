@@ -5,8 +5,8 @@
 // with the BlazeFace full-range model (blaze_face_full_range.tflite, 1.1 MB,
 // Apache-2.0, from storage.googleapis.com/mediapipe-models). Full range finds
 // the small faces in group photos; big pictures are also searched in tiles.
-import { h, toast, busy, readImage, canvas, encode, out, rename, sameFormat, clamp, uid } from '../core.js';
-import { group, segmented, slider } from '../ui.js';
+import { h, toast, busy, readImage, canvas, encode, out, rename, sameFormat, clamp, uid } from '../core.js?v=e066994';
+import { group, segmented, slider } from '../ui.js?v=e066994';
 
 const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.0';
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_full_range/float16/1/blaze_face_full_range.tflite';
