@@ -2,19 +2,19 @@
 import {
   h, icon, busy, toast, tick, PDFDocument, StandardFonts, rgb, degrees, loadLib, renderPage, fmtSize, baseName,
   parseRanges, pageFrame, boxAnchor, fontCanDraw, textAsPng, hexToRgb, imageForPdf, imageDoc, sortable, uid, pickFiles,
-} from './core.js?v=2c58297';
-import { editorTool } from './editor.js?v=2c58297';
-import { parseOps, readPage } from './content.js?v=2c58297';
+} from './core.js?v=314d43c';
+import { editorTool } from './editor.js?v=314d43c';
+import { parseOps, readPage } from './content.js?v=314d43c';
 import {
   field, segmented, choiceCards, check, slider, debounce, fileHero, fileRow, GROUP_COLORS, fileCard, pageGrid, pdfOut, previewInto, singlePage, previewPane,
-} from './ui.js?v=2c58297';
-import { ORGANIZE_MORE } from './more/organize.js?v=2c58297';
-import { SECURITY_MORE } from './more/security.js?v=2c58297';
-import { TO_PDF } from './more/to-pdf.js?v=2c58297';
-import { FROM_PDF } from './more/from-pdf.js?v=2c58297';
-import { SMART } from './more/smart.js?v=2c58297';
-import { VIDEO } from './more/video.js?v=2c58297';
-import { ENHANCE } from './more/enhance.js?v=2c58297';
+} from './ui.js?v=314d43c';
+import { ORGANIZE_MORE } from './more/organize.js?v=314d43c';
+import { SECURITY_MORE } from './more/security.js?v=314d43c';
+import { TO_PDF } from './more/to-pdf.js?v=314d43c';
+import { FROM_PDF } from './more/from-pdf.js?v=314d43c';
+import { SMART } from './more/smart.js?v=314d43c';
+import { VIDEO } from './more/video.js?v=314d43c';
+import { ENHANCE } from './more/enhance.js?v=314d43c';
 
 export const CATEGORIES = [['organize', 'Organize'], ['optimize', 'Optimize'], ['convert', 'Convert'], ['edit', 'Edit'], ['security', 'Security'], ['ai', 'Intelligence'], ['workflows', 'Workflows']];
 

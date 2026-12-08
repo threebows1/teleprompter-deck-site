@@ -1,5 +1,5 @@
 // Form controls and file/page views shared by every tool module.
-import { h, icon, PDFDocument, loadLib, renderPage, fmtSize } from './core.js?v=2c58297';
+import { h, icon, PDFDocument, loadLib, renderPage, fmtSize } from './core.js?v=314d43c';
 
 /* ---------- small form controls ---------- */
 

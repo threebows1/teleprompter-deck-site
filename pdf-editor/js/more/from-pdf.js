@@ -2,9 +2,9 @@
 // text pdf.js finds: where each piece sits gives lines, paragraphs, headings,
 // lists and tables. PDF to PDF/A makes an archival copy. All of it runs here,
 // in the browser.
-import { h, icon, busy, tick, toast, registerIcons, loadScript, loadLib, renderPage, baseName, degrees } from '../core.js?v=2c58297';
-import { field, segmented, choiceCards, check, fileHero, fileRow, pdfOut } from '../ui.js?v=2c58297';
-import { readPage, matchItems, dropOps, invisibleShows } from '../content.js?v=2c58297';
+import { h, icon, busy, tick, toast, registerIcons, loadScript, loadLib, renderPage, baseName, degrees } from '../core.js?v=314d43c';
+import { field, segmented, choiceCards, check, fileHero, fileRow, pdfOut } from '../ui.js?v=314d43c';
+import { readPage, matchItems, dropOps, invisibleShows } from '../content.js?v=314d43c';
 
 registerIcons({
   toWord: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m8 12 1.5 5 2.5-4 2.5 4 1.5-5"/>',
@@ -841,15 +841,16 @@ const pdfToWord = {
   id: 'pdf-to-word', keywords: 'docx doc word convert editable office microsoft', title: 'PDF to Word', icon: 'toWord', color: '#2563eb', cat: 'convert',
   action: 'Convert to Word', busyText: 'Converting…',
   desc: 'Turn a PDF into an editable Word document.',
-  long: 'Rebuilds paragraphs, headings, lists, tables with their borders and shading, logos, pictures and filled-in form fields as an editable .docx. Text side by side, like a logo beside an address or two columns, stays side by side.',
+  long: 'Rebuilds paragraphs, headings, lists, logos, pictures and filled-in form fields as an editable .docx. Plain text keeps everything as ordinary paragraphs; Keep the layout also rebuilds tables with their borders and shading, and keeps text side by side.',
   setup(ctx) {
-    ctx.state = { mode: 'text' };
+    ctx.state = { mode: 'plain' };
     ctx.main.append(fileHero(ctx.items[0]));
     ctx.side.append(
       choiceCards([
-        ['text', 'Editable text', 'Paragraphs, headings and tables you can edit'],
+        ['plain', 'Plain text', 'Ordinary paragraphs, easy to edit. No tables or boxes'],
+        ['text', 'Keep the layout', 'Tables, shading and text side by side, as in the PDF'],
         ['look', 'Exact look', 'Each page as a picture. Best for scans'],
-      ], 'text', (v) => (ctx.state.mode = v)),
+      ], 'plain', (v) => (ctx.state.mode = v)),
       h('p', {}, 'Scanned pages have no text to rebuild. Run OCR on them first, or pick Exact look.'));
   },
   async run(ctx) {
@@ -883,7 +884,7 @@ const pdfToWord = {
         busy(`Building page ${i + 1} of ${doc.pages}…`);
         await tick();
         if (!pg.items.length) scans.push(i + 1);
-        sections.push(await wordSection(D, doc, i, pg));
+        sections.push(await wordSection(D, doc, i, pg, ctx.state.mode === 'plain'));
       }
     }
     busy('Saving…');
@@ -908,8 +909,9 @@ function commonFont(pages, body) {
 }
 
 // One Word section per page, so each keeps its own size; margins come from
-// where the content sits.
-async function wordSection(D, doc, i, pg) {
+// where the content sits. `plain`: paragraphs only, no tables, shading or
+// background picture.
+async function wordSection(D, doc, i, pg, plain = false) {
   const W = pg.w, H = pg.h;
   const size = { width: tw(W), height: tw(H) };
   if (!pg.items.length) {
@@ -934,8 +936,8 @@ async function wordSection(D, doc, i, pg) {
   walk(bs);
   const crops = await cropAreas(doc, i, imgs);
   imgs.forEach((b, k) => (b.pic = crops[k]));
-  const children = wordBlocks(D, bs, { left, right: W - right, top });
-  const bg = pg.background && await backgroundJpeg(doc, i, pg.background);
+  const children = wordBlocks(D, bs, { left, right: W - right, top, plain });
+  const bg = !plain && pg.background && await backgroundJpeg(doc, i, pg.background);
   if (bg) {
     // The page's background picture, behind the text where it was on the page.
     const [x0, y0, x1, y1] = pg.background.box;
@@ -1000,23 +1002,122 @@ const NONE = (D) => ({ style: D.BorderStyle.NONE, size: 0, color: 'auto' });
 const noBorders = (D) => ({ top: NONE(D), bottom: NONE(D), left: NONE(D), right: NONE(D), insideHorizontal: NONE(D), insideVertical: NONE(D) });
 const spacer = (D, h) => new D.Paragraph({ spacing: { before: 0, after: 0, line: Math.max(20, h), lineRule: D.LineRuleType.EXACT }, children: [] });
 
+// A picture in a paragraph of its own.
+function picParagraph(D, b, { left, right, before }) {
+  const w = b.x1 - b.x0, k = Math.min(1, (right - left) / Math.max(1, w));
+  return new D.Paragraph({
+    spacing: { before, after: 0 }, indent: { left: tw(clamp(b.x0 - left, 0, Math.max(0, right - left - w * k))) },
+    children: [new D.ImageRun({ type: b.pic.type, data: b.pic.bytes, transformation: { width: px(w * k), height: px((b.bottom - b.top) * k) } })],
+  });
+}
+
+// All the text of some blocks as one line of runs (a table cell in plain
+// mode); pictures among them go to `pics`.
+function cellRuns(blocks, pics) {
+  const out = [];
+  const add = (runs) => {
+    runs = runs.filter((r) => !r.br && !r.tab);
+    if (!runs.length) return;
+    if (out.length) out[out.length - 1] = { ...out[out.length - 1], text: out[out.length - 1].text + ' ' };
+    out.push(...runs);
+  };
+  for (const b of blocks) {
+    if (b.type === 'image') { if (b.pic) pics.push(b); }
+    else if (b.type === 'text') add(blockRuns(b.lines));
+    else if (b.type === 'cols') b.cols.forEach((c) => add(cellRuns(c.blocks, pics)));
+    else if (b.ruled) b.cellList.forEach((c) => add(cellRuns(c.blocks, pics)));
+    else b.cells.forEach((row) => row.forEach((runs) => add(runs)));
+  }
+  return out;
+}
+
+// Side-by-side pieces in plain mode, to follow one another: each measured
+// from its own left edge, and a paragraph that runs on from the bottom of one
+// column to the top of the next made whole again.
+function plainColumns(b) {
+  const cols = b.cols.map((c) => {
+    const xs = c.blocks.map((x) => x.x0).filter(Number.isFinite);
+    const texts = c.blocks.filter((x) => x.type === 'text');
+    const ends = texts.flatMap((x) => x.lines.map((l) => l.x1)), starts = texts.flatMap((x) => x.lines.map((l) => l.x0));
+    // All lines flush right and ragged on the left (an address beside a logo): measured from the page's left margin, so it stays on the right.
+    const flushRight = ends.length > 1 && Math.max(...ends) - Math.min(...ends) < 4 && Math.max(...starts) - Math.min(...starts) > 4;
+    return { ...c, blocks: c.blocks.slice(), flushRight, left: xs.length ? Math.min(...xs) : c.x0, x1: flushRight ? Math.max(...ends) : c.x1 };
+  });
+  const runsOn = (a, z) => a?.type === 'text' && z?.type === 'text' && !z.list && Math.abs(a.size - z.size) < 0.6
+    && !/[.!?:;"”')\]]$/.test(lineText(a.lines[a.lines.length - 1]).trim()) && /^\p{Ll}/u.test(lineText(z.lines[0]).trim());
+  for (let k = 1; k < cols.length; k++) {
+    const pc = cols[k - 1], a = pc.blocks[pc.blocks.length - 1], z = cols[k].blocks[0];
+    if (!runsOn(a, z)) continue;
+    const L = a.lines, n = L.length;
+    const lead = n > 1 ? (L[n - 1].y - L[0].y) / (n - 1) : a.size * 1.2;
+    const dx = pc.left - cols[k].left, dy = L[n - 1].y + lead - z.lines[0].y;
+    const moved = z.lines.map((l) => ({ ...l, x0: l.x0 + dx, x1: l.x1 + dx, y: l.y + dy, top: l.top + dy, bottom: l.bottom + dy, br: false }));
+    pc.blocks[pc.blocks.length - 1] = { ...a, lines: [...L, ...moved], bottom: moved[moved.length - 1].bottom };
+    cols[k].blocks.shift();
+  }
+  return cols.filter((c) => c.blocks.length);
+}
+
+// A table row in plain mode: one paragraph, the cells apart by tabs set where
+// each cell began. `cells` are { x, runs } from left to right.
+function tabbedRow(D, cells, { left, before, shade = null }) {
+  cells = cells.filter((c) => c.runs.length);
+  if (!cells.length) return null;
+  const at = cells.map((c) => Math.max(0, c.x - left));
+  // A cell too long for its column ends the line; the cells after it go on
+  // the next line, still under their own columns.
+  const wide = (c, k) => k < cells.length - 1 && runsText(c.runs).length * (c.runs[0].size || 10) * 0.5 > at[k + 1] - at[k] - 4;
+  const runs = [];
+  // After a break the line starts under the second column, so the next cell
+  // is `k` tabs away (none when it is the second cell).
+  let tabs = 1;
+  cells.forEach((c, k) => {
+    if (k) runs.push(...Array.from({ length: tabs }, () => ({ tab: true })));
+    runs.push(...c.runs);
+    tabs = 1;
+    if (wide(c, k)) { runs.push({ br: true }); tabs = k; }
+  });
+  const stops = [];
+  at.slice(1).forEach((x) => { if (x > (stops.length ? stops[stops.length - 1] : at[0]) + 6) stops.push(x); });
+  // Wrapped lines and new lines start under the second column.
+  const indent = at.length > 1 ? { left: tw(at[1]), hanging: tw(at[1] - at[0]) } : at[0] > 3 ? { left: tw(at[0]) } : undefined;
+  return new D.Paragraph({
+    spacing: { before, after: tw(2) },
+    indent,
+    tabStops: stops.map((x) => ({ type: D.TabStopType.LEFT, position: tw(x) })),
+    children: wordRuns(D, runs, shade),
+  });
+}
+
 // Blocks as Word paragraphs and tables, between `left` and `right` (points
-// on the page), starting at `top`. `shade` is the colour behind them.
-function wordBlocks(D, blocks, { left, right, top, shade = null, maxGap = 72 }) {
+// on the page), starting at `top`. `shade` is the colour behind them. With
+// `plain`, everything is ordinary paragraphs: side-by-side pieces follow one
+// another and table rows become lines with tabs.
+function wordBlocks(D, blocks, { left, right, top, shade = null, maxGap = 72, plain = false }) {
   const out = [];
   let prev = top;
   for (const b of blocks) {
     const before = tw(clamp(b.top - prev, 0, maxGap));
     prev = Math.max(prev, b.bottom);
     if (b.type === 'image') {
-      if (!b.pic) continue;
-      const w = b.x1 - b.x0, k = Math.min(1, (right - left) / Math.max(1, w));
-      out.push(new D.Paragraph({
-        spacing: { before, after: 0 }, indent: { left: tw(clamp(b.x0 - left, 0, Math.max(0, right - left - w * k))) },
-        children: [new D.ImageRun({ type: b.pic.type, data: b.pic.bytes, transformation: { width: px(w * k), height: px((b.bottom - b.top) * k) } })],
-      }));
+      if (b.pic) out.push(picParagraph(D, b, { left, right, before }));
     } else if (b.type === 'text') {
-      out.push(wordParagraph(D, b, { left, right, before, shade }));
+      out.push(wordParagraph(D, b, { left, right, before, shade, plain }));
+    } else if (plain && b.type === 'cols') {
+      // One piece after the other, each as wide as it was.
+      // A later column starts a short paragraph gap below the one before it.
+      plainColumns(b).forEach((c, k) => out.push(...wordBlocks(D, c.blocks, { left: c.flushRight ? left : c.left, right: c.x1, top: k ? c.blocks[0].top - (c.blocks[0].size || 10) * 0.8 : b.top, maxGap, plain })));
+    } else if (plain) {
+      const pics = [];
+      const byRow = (t) => t.ys.slice(0, -1).map((_, r) => t.cellList.filter((c) => c.r0 === r).sort((a, c) => a.c0 - c.c0));
+      const rows = b.ruled
+        ? byRow(b).map((cells) => cells.map((c) => ({ x: b.xs[c.c0] + 4, runs: cellRuns(c.blocks, pics) })))
+        : b.cells.map((row) => row.map((runs, k) => ({ x: b.cols[k].x0, runs: runs.filter((r) => !r.br) })));
+      rows.forEach((cells, r) => {
+        const p = tabbedRow(D, cells, { left, before: r ? 0 : before, shade });
+        if (p) out.push(p);
+      });
+      for (const pic of pics) out.push(picParagraph(D, pic, { left, right, before: tw(4) }));
     } else {
       // The gap above a table is an empty paragraph that tall; two tables in a row need one between them too, or Word joins them.
       if (before > 40 || out[out.length - 1] instanceof D.Table) out.push(spacer(D, before));
@@ -1036,7 +1137,7 @@ function wordRuns(D, runs, shade = null) {
     const link = runs[k].link;
     const group = [];
     while (k < runs.length && runs[k].link === link) group.push(runs[k++]);
-    const made = group.map((r) => (r.br ? new D.TextRun({ break: 1 }) : new D.TextRun({
+    const made = group.map((r) => (r.br ? new D.TextRun({ break: 1 }) : r.tab ? new D.TextRun({ children: [new D.Tab()] }) : new D.TextRun({
       text: r.text, bold: r.bold, italics: r.italic, size: Math.max(2, Math.round(r.size * 2)), font: r.font,
       // Always set: heading styles would otherwise paint black text blue. White
       // text with nothing behind it in the document would vanish: it goes black.
@@ -1052,17 +1153,18 @@ function alignOf(b, left, right) {
   const L = b.lines;
   const mid = (left + right) / 2;
   if (L.every((l) => Math.abs((l.x0 + l.x1) / 2 - mid) < 4) && L[0].x0 > left + 18) return 'center';
-  if (L.every((l) => Math.abs(l.x1 - right) < 4) && L[0].x0 > left + 36) return 'right';
+  // Flush with the right edge, and either starting well in or ragged on the left.
+  if (L.every((l) => Math.abs(l.x1 - right) < 4) && (L[0].x0 > left + 36 || L.some((l) => Math.abs(l.x0 - L[0].x0) > 4))) return 'right';
   if (L.length >= 3 && L.slice(0, -1).every((l) => Math.abs(l.x1 - b.x1) < 1.5) && L[L.length - 1].x1 < b.x1 - 6 && !L.some((l) => l.br)) return 'both';
   return 'left';
 }
 
-function wordParagraph(D, b, { left, right, before, shade = null }) {
+function wordParagraph(D, b, { left, right, before, shade = null, plain = false }) {
   let runs = blockRuns(b.lines, true);
   const L = b.lines;
-  const bg = b.shade || shade;
+  const bg = plain ? null : b.shade || shade;
   const opts = { spacing: { before, after: 0 } };
-  if (b.shade) opts.shading = { fill: b.shade.slice(1), type: D.ShadingType.CLEAR, color: 'auto' };
+  if (b.shade && !plain) opts.shading = { fill: b.shade.slice(1), type: D.ShadingType.CLEAR, color: 'auto' };
   if (L.length > 1) {
     const lead = (L[L.length - 1].y - L[0].y) / (L.length - 1);
     opts.spacing.line = clamp(Math.round((lead / (b.size * 1.15)) * 240), 240, 720);
