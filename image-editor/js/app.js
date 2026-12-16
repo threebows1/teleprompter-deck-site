@@ -1,8 +1,8 @@
 // Pages: home (hero + every tool), the workspace (recent files, favourites)
 // and the shell every tool runs in: pick files -> work -> download.
-import { h, icon, busy, toast, tick, isImage, pickFiles, download, fmtSize, modal } from './core.js?v=e066994';
-import { TOOLS, CATEGORIES } from './tools.js?v=e066994';
-import { listDocs, getDoc, deleteDoc, saveDoc, usedBytes, LIMIT, keepCopies, setKeepCopies, favorites, toggleFavorite } from './store.js?v=e066994';
+import { h, icon, busy, toast, tick, isImage, pickFiles, download, fmtSize, modal } from './core.js?v=8506fe8';
+import { TOOLS, CATEGORIES } from './tools.js?v=8506fe8';
+import { listDocs, getDoc, deleteDoc, saveDoc, usedBytes, LIMIT, keepCopies, setKeepCopies, favorites, toggleFavorite } from './store.js?v=8506fe8';
 
 const app = document.getElementById('app');
 const toolById = (id) => TOOLS.find((t) => t.id === id);

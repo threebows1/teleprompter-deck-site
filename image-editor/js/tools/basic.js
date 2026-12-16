@@ -1,7 +1,7 @@
 // Compress, resize, crop, rotate, and converting to and from JPG.
-import { h, icon, loadScript, readImage, canvas, encode, out, rename, sameFormat, fmtSize, clamp, FORMATS } from '../core.js?v=e066994';
-import { field, group, segmented, check, slider, imageList, eachImage, stage } from '../ui.js?v=e066994';
-import { meta } from '../meta.js?v=e066994';
+import { h, icon, loadScript, readImage, canvas, encode, out, rename, sameFormat, fmtSize, clamp, FORMATS } from '../core.js?v=8506fe8';
+import { field, group, segmented, check, slider, imageList, eachImage, stage } from '../ui.js?v=8506fe8';
+import { meta } from '../meta.js?v=8506fe8';
 
 /* ---------- shared ---------- */
 
