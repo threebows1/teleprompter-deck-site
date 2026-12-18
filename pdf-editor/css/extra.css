@@ -1,0 +1,48 @@
+/* The tools in js/more/extra.js. */
+.hero-wrap { margin-bottom: 18px; }
+
+/* alternate & mix, bates: a letter per file, its options under the card */
+.x-letter { position: absolute; top: 20px; left: 58px; min-width: 30px; height: 30px; display: grid; place-items: center; border-radius: 999px; background: var(--primary); color: #fff; font-weight: 800; box-shadow: var(--shadow-sm); }
+.x-card-opt { padding: 0 2px; font-size: .9rem; }
+.x-order { margin-top: 14px; font-variant-numeric: tabular-nums; }
+.x-range { padding: 0 2px; font-variant-numeric: tabular-nums; }
+.x-bates-cards { margin-top: 20px; }
+
+/* split by bookmarks: the files to be made */
+.x-parts { margin: 0; padding-left: 1.6em; display: grid; gap: 8px; }
+.x-parts li { padding: 10px 14px; border-radius: 12px; background: var(--stage); }
+
+/* split by text: pages where the text is found */
+.x-hits .pg.on .pg__tick { display: grid; }
+
+/* split in half: the cut line on each page */
+.x-cut .pg__page { position: relative; }
+.x-cut .pg__page::after { content: ""; position: absolute; top: 4%; bottom: 4%; left: 50%; border-left: 2px dashed #e11d48; }
+.x-cut--h .pg__page::after { top: 50%; bottom: auto; left: 12%; right: 12%; border-left: 0; border-top: 2px dashed #e11d48; }
+.x-cut .pg.x-whole .pg__page::after { display: none; }
+
+/* straighten: how much each page leans */
+.x-badge { position: absolute; top: 10px; right: 10px; padding: 3px 9px; border-radius: 999px; background: #fff; color: var(--muted); font-size: .75rem; font-weight: 700; box-shadow: var(--shadow-sm); font-variant-numeric: tabular-nums; }
+.pg.x-tilted { border-color: #0891b2; }
+.pg.x-tilted .x-badge { background: #0891b2; color: #fff; }
+
+/* document info */
+.x-form { display: grid; gap: 12px; max-width: 560px; }
+
+/* header & footer: left, centre, right */
+.x-row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.x-chips { margin: 4px 0 12px; flex-wrap: wrap; overflow: visible; }
+.x-chips .chip { padding: 6px 12px; font-size: .82rem; }
+
+/* bookmarks */
+.x-marks { display: grid; gap: 8px; margin: 4px 0 14px; }
+.x-mark { position: relative; display: flex; align-items: center; gap: 8px; margin-left: calc(var(--lv, 0) * 28px); padding: 8px 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.x-mark .grip { position: static; flex: none; box-shadow: none; background: var(--stage); }
+.x-mark__title { flex: 1; min-width: 0; }
+.x-mark__page { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .85rem; font-weight: 600; }
+.x-mark__page .field { width: 74px; }
+.x-mark .iconbtn { flex: none; font-size: 1rem; }
+@media (max-width: 640px) {
+  .x-mark { flex-wrap: wrap; margin-left: calc(var(--lv, 0) * 14px); }
+  .x-mark__title { flex-basis: calc(100% - 48px); }
+}

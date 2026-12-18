@@ -2,19 +2,20 @@
 import {
   h, icon, busy, toast, tick, PDFDocument, StandardFonts, rgb, degrees, loadLib, renderPage, fmtSize, baseName,
   parseRanges, pageFrame, boxAnchor, fontCanDraw, textAsPng, hexToRgb, imageForPdf, imageDoc, sortable, uid, pickFiles,
-} from './core.js?v=314d43c';
-import { editorTool } from './editor.js?v=314d43c';
-import { parseOps, readPage } from './content.js?v=314d43c';
+} from './core.js?v=541e9a0';
+import { editorTool } from './editor.js?v=541e9a0';
+import { parseOps, readPage } from './content.js?v=541e9a0';
 import {
   field, segmented, choiceCards, check, slider, debounce, fileHero, fileRow, GROUP_COLORS, fileCard, pageGrid, pdfOut, previewInto, singlePage, previewPane,
-} from './ui.js?v=314d43c';
-import { ORGANIZE_MORE } from './more/organize.js?v=314d43c';
-import { SECURITY_MORE } from './more/security.js?v=314d43c';
-import { TO_PDF } from './more/to-pdf.js?v=314d43c';
-import { FROM_PDF } from './more/from-pdf.js?v=314d43c';
-import { SMART } from './more/smart.js?v=314d43c';
-import { VIDEO } from './more/video.js?v=314d43c';
-import { ENHANCE } from './more/enhance.js?v=314d43c';
+} from './ui.js?v=541e9a0';
+import { ORGANIZE_MORE } from './more/organize.js?v=541e9a0';
+import { SECURITY_MORE } from './more/security.js?v=541e9a0';
+import { TO_PDF } from './more/to-pdf.js?v=541e9a0';
+import { FROM_PDF } from './more/from-pdf.js?v=541e9a0';
+import { SMART } from './more/smart.js?v=541e9a0';
+import { VIDEO } from './more/video.js?v=541e9a0';
+import { ENHANCE } from './more/enhance.js?v=541e9a0';
+import { EXTRA } from './more/extra.js?v=541e9a0';
 
 export const CATEGORIES = [['organize', 'Organize'], ['optimize', 'Optimize'], ['convert', 'Convert'], ['edit', 'Edit'], ['security', 'Security'], ['ai', 'Intelligence'], ['workflows', 'Workflows']];
 
@@ -1035,10 +1036,11 @@ const unlock = {
 // The order tools are listed in. Ids not listed go at the end.
 const ORDER = [
   'merge', 'split', 'remove-pages', 'extract-pages', 'organize', 'scan',
-  'compress', 'compress-video', 'repair', 'ocr', 'image-to-text',
+  'alternate-mix', 'split-size', 'split-bookmarks', 'split-text', 'split-half', 'n-up',
+  'compress', 'compress-video', 'repair', 'ocr', 'image-to-text', 'deskew', 'grayscale', 'flatten',
   'jpg-to-pdf', 'word-to-pdf', 'ppt-to-pdf', 'excel-to-pdf', 'html-to-pdf',
-  'pdf-to-jpg', 'pdf-to-word', 'pdf-to-ppt', 'pdf-to-excel', 'pdf-to-pdfa', 'pdf-to-markdown',
-  'rotate', 'page-numbers', 'watermark', 'crop', 'edit', 'enhance-image', 'forms',
+  'pdf-to-jpg', 'pdf-to-word', 'pdf-to-ppt', 'pdf-to-excel', 'pdf-to-pdfa', 'pdf-to-markdown', 'extract-images', 'extract-text',
+  'rotate', 'flip', 'resize', 'page-numbers', 'header-footer', 'bates', 'watermark', 'crop', 'edit', 'enhance-image', 'forms', 'bookmarks', 'metadata',
   'unlock', 'protect', 'sign', 'redact', 'compare',
   'summarize', 'translate', 'workflow',
 ];
@@ -1046,5 +1048,5 @@ const rank = (t) => (ORDER.includes(t.id) ? ORDER.indexOf(t.id) : ORDER.length);
 export const TOOLS = [
   merge, split, organize, rotate, compress, jpgToPdf, pdfToJpg,
   editorTool('edit'), editorTool('sign'), watermark, pageNumbers, protect, unlock,
-  ...ORGANIZE_MORE, ...SECURITY_MORE, ...TO_PDF, ...FROM_PDF, ...SMART, ...VIDEO, ...ENHANCE,
+  ...ORGANIZE_MORE, ...SECURITY_MORE, ...TO_PDF, ...FROM_PDF, ...SMART, ...VIDEO, ...ENHANCE, ...EXTRA,
 ].sort((a, b) => rank(a) - rank(b));
