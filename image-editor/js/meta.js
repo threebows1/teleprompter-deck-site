@@ -79,7 +79,7 @@ export const META = [
     id: 'remove-bg', cat: 'ai', icon: 'removeBg', color: '#2b8a3e', title: 'Remove background',
     keywords: 'background remover transparent cut out subject png ai erase',
     desc: 'Lift the person or object off the background, leaving it see-through.',
-    long: 'AI finds the person or object and removes everything behind it. Keep it see-through, or put a plain colour behind it.',
+    long: 'AI finds the person or object and removes everything behind it. Fix any spot with the Erase and Restore brushes, then keep it see-through or put a plain colour behind it.',
     seo: 'Remove image background online, free and private',
   },
   {
