@@ -652,3 +652,18 @@ select.field { appearance: auto; }
 .foot__langs b { color: var(--text); font-weight: 600; }
 .foot__langs .foot__ui { color: var(--faint); }
 @media (max-width: 520px) { .foot__tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- about: the page's own text (tool/pages.cjs) ---------- */
+.about { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter) 40px; }
+.about__in { max-width: 820px; color: var(--muted); font-size: .95rem; line-height: 1.65; }
+.about h2 { margin: 26px 0 8px; color: var(--text); font-size: 1.12rem; letter-spacing: -.01em; }
+.about h2:first-child { margin-top: 0; }
+.about p { margin: 0 0 10px; }
+.about strong, .about b { color: var(--text); }
+.about ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.about__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.about__links a { display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); text-decoration: none; font-size: .86rem; background: var(--surface); }
+.about__links a:hover { border-color: var(--primary); color: var(--primary); }
+.about__faq { margin: 0; }
+.about__faq dt { margin-top: 12px; color: var(--text); font-weight: 600; }
+.about__faq dd { margin: 2px 0 0; }

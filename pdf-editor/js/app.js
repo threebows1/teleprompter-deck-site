@@ -1,10 +1,8 @@
 // Pages: home (hero + every tool), the workspace (recent files, favourites)
 // and the shell every tool runs in: pick files -> work -> download.
-import { h, icon, busy, toast, tick, openPdf, imageDoc, isPdf, isImage, pickFiles, download, fmtSize, modal } from './core.js?v=9f6d733';
-import { TOOLS, CATEGORIES } from './tools.js?v=9f6d733';
-import { LANGS as OCR_LANGS } from './more/security.js?v=9f6d733';
-import { LANGS as TRANSLATE_LANGS } from './more/smart.js?v=9f6d733';
-import { listDocs, getDoc, deleteDoc, saveDoc, usedBytes, LIMIT, keepCopies, setKeepCopies, favorites, toggleFavorite } from './store.js?v=9f6d733';
+import { h, icon, busy, toast, tick, openPdf, imageDoc, isPdf, isImage, pickFiles, download, fmtSize, modal } from './core.js?v=8b51aee';
+import { TOOLS, CATEGORIES } from './tools.js?v=8b51aee';
+import { listDocs, getDoc, deleteDoc, saveDoc, usedBytes, LIMIT, keepCopies, setKeepCopies, favorites, toggleFavorite } from './store.js?v=8b51aee';
 
 const app = document.getElementById('app');
 const toolById = (id) => TOOLS.find((t) => t.id === id);
@@ -16,9 +14,23 @@ let pending = null;
 // (opening a file, a password prompt, a tool run) checks it and stops.
 let routeGen = 0;
 
+// Each tool has its own page, /pdf-editor/<id>/, made by tool/pages.cjs for
+// search engines. Moving between them stays in this page (history API); the
+// workspace and the tool list are #workspace and #tools on the home page.
+const BASE = '/pdf-editor/';
+const pathTool = () => (location.pathname.startsWith(BASE) ? location.pathname.slice(BASE.length).split('/')[0] : '');
+
 function route() {
-  const [id, sub] = location.hash.slice(1).split('/');
+  // Old links were #<tool id>: move them to the tool's own address.
+  const old = location.hash.slice(1);
+  if (toolById(old)) history.replaceState(history.state, '', BASE + old + '/');
+  const fromPath = toolById(pathTool()) ? pathTool() : '';
+  const [id, sub] = fromPath ? [fromPath] : location.hash.slice(1).split('/');
   const tool = toolById(id);
+  document.documentElement.classList.add('ready');
+  // The page's own "about" text, written into the HTML; shown only for its page.
+  const about = document.getElementById('about');
+  if (about) about.hidden = (tool?.id || '') !== (about.dataset.for || '') || id === 'workspace';
   routeGen++;
   dropHandler = null;
   document.body.classList.remove('has-bar');
@@ -31,9 +43,23 @@ function route() {
   if (id === 'tools') requestAnimationFrame(() => document.getElementById('all-tools')?.scrollIntoView({ behavior: 'smooth' }));
   else window.scrollTo(0, 0);
 }
-window.addEventListener('hashchange', route);
-document.querySelector('[data-home]').addEventListener('click', (e) => {
-  if (location.hash) { e.preventDefault(); location.hash = ''; }
+// Opens an address inside the app: a tool, home, #tools or #workspace.
+function go(href) {
+  const url = new URL(href, document.baseURI);
+  if (url.href !== location.href) history.pushState(null, '', url.href);
+  route();
+}
+window.addEventListener('popstate', route);
+document.addEventListener('click', (e) => {
+  const a = e.target.closest?.('a[href]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download')) return;
+  const url = new URL(a.href, location.href);
+  if (url.origin !== location.origin || !url.pathname.startsWith(BASE)) return;
+  const rest = url.pathname.slice(BASE.length);
+  // Home and tool pages are drawn here; anything else (privacy/) is a real page.
+  if (rest && !toolById(rest.replace(/\/$/, ''))) return;
+  e.preventDefault();
+  go(url.href);
 });
 
 /* ---------- home: hero (concept 01) + tool collection (concept 04) ---------- */
@@ -45,9 +71,9 @@ function showHome() {
   document.title = 'PDF Tools · My Second Wish';
   const hero = h('section', { class: 'hero card-lg' },
     h('div', { class: 'hero__text' },
-      h('p', { class: 'pill' }, 'Free · Private · In your browser'),
+      h('p', { class: 'pill' }, 'Free · No uploads · Works in your browser'),
       h('h1', {}, 'Every document.', h('br'), h('span', { class: 'accent' }, 'Beautifully simple.')),
-      h('p', { class: 'hero__lead' }, 'Edit, convert, organize and sign PDFs in one calm workspace. Your files never leave your device.'),
+      h('p', { class: 'hero__lead' }, 'Edit, convert, organize and sign PDFs in one calm workspace. Everything is processed in your browser: we never upload your files to a server.'),
       h('div', { class: 'hero__cta' },
         h('a', { class: 'btn btn--solid btn--big', href: '#workspace' }, 'Start working', icon('arrow')),
         h('a', { class: 'btn btn--soft btn--big', href: '#tools' }, 'Explore tools'))),
@@ -84,7 +110,7 @@ function showHome() {
   app.replaceChildren(hero,
     h('section', { class: 'collection', id: 'all-tools' },
       h('div', { class: 'section-head' }, h('h2', {}, 'Everything your PDF needs'), h('p', {}, `${TOOLS.length} tools, all free, all on your device.`)),
-      h('form', { class: 'search', role: 'search', onsubmit: (e) => { e.preventDefault(); const first = grid.querySelector('.tile'); if (first) location.hash = first.getAttribute('href'); } },
+      h('form', { class: 'search', role: 'search', onsubmit: (e) => { e.preventDefault(); const first = grid.querySelector('.tile'); if (first) go(first.getAttribute('href')); } },
         icon('search'), search, h('button', { class: 'btn btn--solid', type: 'submit' }, 'Search')),
       chips, grid, empty),
     h('a', { class: 'sister card-lg', href: '/image-editor/' },
@@ -100,7 +126,7 @@ function tile(t) {
     class: 'star' + (fav ? ' on' : ''), type: 'button', title: fav ? 'Remove from favorites' : 'Add to favorites', 'aria-label': `Favorite ${t.title}`, 'aria-pressed': String(fav),
     onclick: (e) => { e.preventDefault(); e.stopPropagation(); const on = toggleFavorite(t.id); star.classList.toggle('on', on); star.setAttribute('aria-pressed', String(on)); },
   }, icon('star'));
-  return h('a', { class: 'tile', href: '#' + t.id, style: { '--c': t.color } },
+  return h('a', { class: 'tile', href: t.id + '/', style: { '--c': t.color } },
     h('span', { class: 'tile__icon' }, icon(t.icon)),
     h('strong', {}, t.title),
     h('span', { class: 'tile__desc' }, t.desc),
@@ -120,7 +146,7 @@ async function showWorkspace(view) {
     storage);
   const body = h('div', { class: 'ws-body' });
   app.replaceChildren(
-    h('div', { class: 'page-head' }, h('h1', {}, 'Your workspace'), h('p', { class: 'crumbs' }, h('a', { href: '#' }, 'Home'), ' / ', view === 'overview' ? 'Overview' : NAV.find((n) => n[0] === view)?.[2])),
+    h('div', { class: 'page-head' }, h('h1', {}, 'Your workspace'), h('p', { class: 'crumbs' }, h('a', { href: './' }, 'Home'), ' / ', view === 'overview' ? 'Overview' : NAV.find((n) => n[0] === view)?.[2])),
     h('div', { class: 'ws' }, side, body));
 
   const drawStorage = async () => {
@@ -173,7 +199,7 @@ async function showWorkspace(view) {
         h('button', { class: 'btn btn--solid btn--big', onclick: upload }, icon('plus'), 'Upload a PDF')),
       h('div', { class: 'quick' }, QUICK.map(([id, sub]) => {
         const t = toolById(id);
-        return h('a', { class: 'quick__card', href: '#' + id, style: { '--c': t.color } }, h('span', { class: 'tile__icon' }, icon(t.icon)), h('strong', {}, t.title.replace(' to JPG', ' → JPG')), h('span', {}, sub));
+        return h('a', { class: 'quick__card', href: id + '/', style: { '--c': t.color } }, h('span', { class: 'tile__icon' }, icon(t.icon)), h('strong', {}, t.title.replace(' to JPG', ' → JPG')), h('span', {}, sub));
       })),
       await docsCard(5));
   };
@@ -190,7 +216,7 @@ function docRow(d, onDelete) {
     const rec = await getDoc(d.id);
     if (!rec) return toast('That file is no longer here.', 'bad');
     pending = { tool: toolId, files: [new File([rec.blob], rec.name, { type: rec.type })] };
-    location.hash = toolId;
+    go(toolId + '/');
   };
   const choices = kind === 'other' ? [] : TOOLS.filter((t) => kindOf(t) === kind);
   return h('li', { class: 'doc' },
@@ -232,7 +258,7 @@ async function chooseTool(file) {
   });
   if (!picked) return;
   pending = { tool: picked, files: [file] };
-  location.hash = picked;
+  go(picked + '/');
 }
 
 /* ---------- one tool ---------- */
@@ -452,33 +478,10 @@ function showDone(tool, body, result) {
       h('a', { class: 'btn btn--soft', href: '#workspace' }, icon('grid'), 'Workspace')),
     h('div', { class: 'done__next' },
       h('p', { class: 'f__label' }, 'Continue with'),
-      h('div', { class: 'nexts' }, next.map((t) => h('a', { class: 'next', href: '#' + t.id, style: { '--c': t.color } },
+      h('div', { class: 'nexts' }, next.map((t) => h('a', { class: 'next', href: t.id + '/', style: { '--c': t.color } },
         h('span', { class: 'tile__icon' }, icon(t.icon)), h('span', {}, t.title)))))));
   if (!result.text) save(); // text is shown to copy; the file is there if wanted
 }
 
-/* ---------- footer: every tool, and the languages ---------- */
-
-function drawFooter() {
-  const box = document.getElementById('foot');
-  if (!box) return;
-  const names = (list) => list.map((l) => l[1]).join(', ');
-  const cols = CATEGORIES.map(([cat, label]) => {
-    const list = TOOLS.filter((t) => t.cat === cat);
-    return list.length && h('div', { class: 'foot__col' },
-      h('h2', { class: 'foot__h' }, label),
-      h('ul', {}, list.map((t) => h('li', {}, h('a', { href: '#' + t.id }, t.title)))));
-  }).filter(Boolean);
-  box.replaceChildren(
-    h('nav', { class: 'foot__tools', 'aria-label': `All ${TOOLS.length} tools` }, cols),
-    h('section', { class: 'foot__langs', 'aria-label': 'Languages supported' },
-      h('h2', { class: 'foot__h' }, 'Languages supported'),
-      h('p', {}, h('b', {}, 'Text you add'), ' (edit, watermark, page numbers, header & footer, sign): any language, including Urdu, Arabic, Hindi and Chinese.'),
-      h('p', {}, h('b', {}, `Reading scans (OCR), ${OCR_LANGS.length} languages: `), names(OCR_LANGS), '.'),
-      h('p', {}, h('b', {}, `Translate PDF, ${TRANSLATE_LANGS.length} languages: `), names(TRANSLATE_LANGS), '.'),
-      h('p', {}, h('b', {}, 'Right-to-left'), ' books (Urdu, Arabic, Persian, Hebrew) can be split right page first.'),
-      h('p', { class: 'foot__ui' }, 'Buttons and menus are in English.')));
-}
-drawFooter();
 
 route();

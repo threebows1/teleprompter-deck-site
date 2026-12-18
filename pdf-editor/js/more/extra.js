@@ -5,8 +5,8 @@
 import {
   h, icon, registerIcons, busy, toast, tick, PDFDocument, StandardFonts, rgb, loadLib, renderPage, baseName, fmtSize,
   parseRanges, pageFrame, boxAnchor, fontCanDraw, textAsPng, hexToRgb, sortable, uid,
-} from '../core.js?v=9f6d733';
-import { field, segmented, choiceCards, check, debounce, fileRow, fileCard, pageGrid, pdfOut, previewInto, previewPane } from '../ui.js?v=9f6d733';
+} from '../core.js?v=8b51aee';
+import { field, segmented, choiceCards, check, debounce, fileRow, fileCard, pageGrid, pdfOut, previewInto, previewPane } from '../ui.js?v=8b51aee';
 
 const L = window.PDFLib;
 const { pushGraphicsState, popGraphicsState, concatTransformationMatrix, drawObject, PDFName, PDFHexString, PDFNumber, PDFArray, PDFDict, PDFRef, PDFNull } = L;
