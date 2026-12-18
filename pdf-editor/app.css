@@ -640,3 +640,15 @@ select.field { appearance: auto; }
 .sister__text span { color: var(--muted); font-size: .92rem; }
 .sister__go { display: inline-flex; align-items: center; gap: 8px; color: var(--primary); font-weight: 700; white-space: nowrap; }
 @media (max-width: 640px) { .sister { flex-wrap: wrap; } .sister__go { width: 100%; } }
+
+/* ---------- footer: every tool + languages ---------- */
+.foot { flex: 1 0 100%; display: grid; gap: 28px; padding: 30px 0 26px; margin-bottom: 6px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); letter-spacing: 0; }
+.foot__tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px 20px; }
+.foot__h { margin: 0 0 10px; color: var(--text); font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.foot__tools a { font-size: .86rem; }
+.foot__langs { max-width: 900px; }
+.foot__langs p { margin: 0 0 7px; color: var(--muted); font-size: .84rem; line-height: 1.55; }
+.foot__langs b { color: var(--text); font-weight: 600; }
+.foot__langs .foot__ui { color: var(--faint); }
+@media (max-width: 520px) { .foot__tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

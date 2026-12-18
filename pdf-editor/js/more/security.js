@@ -2,8 +2,8 @@
 import {
   h, icon, registerIcons, busy, toast, tick, PDFDocument, StandardFonts, rgb, degrees, loadLib, loadScript,
   renderPage, pageSizes, pageFrame, boxAnchor, fontCanDraw, baseName, isImage, isPdf, openPdf, fmtSize, sortable, uid,
-} from '../core.js?v=541e9a0';
-import { field, segmented, check, fileRow, pageGrid, pdfOut } from '../ui.js?v=541e9a0';
+} from '../core.js?v=9f6d733';
+import { field, segmented, check, fileRow, pageGrid, pdfOut } from '../ui.js?v=9f6d733';
 
 registerIcons({
   secOcr: '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h10M7 12h10M7 16h6"/>',
@@ -167,7 +167,7 @@ function fontPicker(lib, { invisible = false } = {}) {
 
 // Language models download from jsDelivr (@tesseract.js-data/<code>/4.0.0_best_int)
 // and Tesseract keeps them in the browser afterwards. Sizes in MB.
-const LANGS = [
+export const LANGS = [
   ['eng', 'English', 2.9], ['urd', 'Urdu', 1.0], ['ara', 'Arabic', 1.7], ['fas', 'Persian', 0.4],
   ['hin', 'Hindi', 1.4], ['fra', 'French', 0.7], ['deu', 'German', 1.3], ['spa', 'Spanish', 2.1],
   ['ita', 'Italian', 1.7], ['por', 'Portuguese', 1.4], ['nld', 'Dutch', 3.0], ['tur', 'Turkish', 2.1],

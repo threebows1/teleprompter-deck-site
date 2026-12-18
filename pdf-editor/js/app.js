@@ -1,8 +1,10 @@
 // Pages: home (hero + every tool), the workspace (recent files, favourites)
 // and the shell every tool runs in: pick files -> work -> download.
-import { h, icon, busy, toast, tick, openPdf, imageDoc, isPdf, isImage, pickFiles, download, fmtSize, modal } from './core.js?v=541e9a0';
-import { TOOLS, CATEGORIES } from './tools.js?v=541e9a0';
-import { listDocs, getDoc, deleteDoc, saveDoc, usedBytes, LIMIT, keepCopies, setKeepCopies, favorites, toggleFavorite } from './store.js?v=541e9a0';
+import { h, icon, busy, toast, tick, openPdf, imageDoc, isPdf, isImage, pickFiles, download, fmtSize, modal } from './core.js?v=9f6d733';
+import { TOOLS, CATEGORIES } from './tools.js?v=9f6d733';
+import { LANGS as OCR_LANGS } from './more/security.js?v=9f6d733';
+import { LANGS as TRANSLATE_LANGS } from './more/smart.js?v=9f6d733';
+import { listDocs, getDoc, deleteDoc, saveDoc, usedBytes, LIMIT, keepCopies, setKeepCopies, favorites, toggleFavorite } from './store.js?v=9f6d733';
 
 const app = document.getElementById('app');
 const toolById = (id) => TOOLS.find((t) => t.id === id);
@@ -454,5 +456,29 @@ function showDone(tool, body, result) {
         h('span', { class: 'tile__icon' }, icon(t.icon)), h('span', {}, t.title)))))));
   if (!result.text) save(); // text is shown to copy; the file is there if wanted
 }
+
+/* ---------- footer: every tool, and the languages ---------- */
+
+function drawFooter() {
+  const box = document.getElementById('foot');
+  if (!box) return;
+  const names = (list) => list.map((l) => l[1]).join(', ');
+  const cols = CATEGORIES.map(([cat, label]) => {
+    const list = TOOLS.filter((t) => t.cat === cat);
+    return list.length && h('div', { class: 'foot__col' },
+      h('h2', { class: 'foot__h' }, label),
+      h('ul', {}, list.map((t) => h('li', {}, h('a', { href: '#' + t.id }, t.title)))));
+  }).filter(Boolean);
+  box.replaceChildren(
+    h('nav', { class: 'foot__tools', 'aria-label': `All ${TOOLS.length} tools` }, cols),
+    h('section', { class: 'foot__langs', 'aria-label': 'Languages supported' },
+      h('h2', { class: 'foot__h' }, 'Languages supported'),
+      h('p', {}, h('b', {}, 'Text you add'), ' (edit, watermark, page numbers, header & footer, sign): any language, including Urdu, Arabic, Hindi and Chinese.'),
+      h('p', {}, h('b', {}, `Reading scans (OCR), ${OCR_LANGS.length} languages: `), names(OCR_LANGS), '.'),
+      h('p', {}, h('b', {}, `Translate PDF, ${TRANSLATE_LANGS.length} languages: `), names(TRANSLATE_LANGS), '.'),
+      h('p', {}, h('b', {}, 'Right-to-left'), ' books (Urdu, Arabic, Persian, Hebrew) can be split right page first.'),
+      h('p', { class: 'foot__ui' }, 'Buttons and menus are in English.')));
+}
+drawFooter();
 
 route();
